@@ -10,8 +10,7 @@ function App() {
   };
 
   const addTask = () => {
-    const newToDolist = [...toDoList, newTask];
-    setToDoList(newToDolist);
+    setToDoList([...toDoList, newTask]);
   };
 
   return (
