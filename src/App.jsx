@@ -10,7 +10,15 @@ function App() {
   };
 
   const addTask = () => {
-    setToDoList([...toDoList, newTask]);
+    const task = {
+      id: toDoList.length === 0 ? 1 : toDoList[toDoList.length - 1].id + 1,
+      taskName: newTask,
+    };
+    setToDoList([...toDoList, task]);
+  };
+
+  const deleteTask = (id) => {
+    setToDoList(toDoList.filter((task) => task.id !== id));
   };
 
   return (
@@ -23,8 +31,8 @@ function App() {
         {toDoList.map((task) => {
           return (
             <div>
-              <h1>{task}</h1>
-              <button> X </button>
+              <h1>{task.taskName}</h1>
+              <button onClick={() => deleteTask(task.id)}> X </button>
             </div>
           );
         })}
