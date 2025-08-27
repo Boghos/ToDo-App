@@ -9,13 +9,22 @@ function App() {
     setNewTask(event.target.value);
   };
 
+  const addTask = () => {
+    const newToDolist = [...toDoList, newTask];
+    setToDoList(newToDolist);
+  };
+
   return (
     <div className="App">
       <div className="addTask">
         <input onChange={handleChange} />
-        <button>Add Task</button>
+        <button onClick={addTask}>Add Task</button>
       </div>
-      <div className="list"></div>
+      <div className="list">
+        {toDoList.map((task) => {
+          return <h1>{task}</h1>;
+        })}
+      </div>
     </div>
   );
 }
