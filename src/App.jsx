@@ -21,7 +21,12 @@ function App() {
       </div>
       <div className="list">
         {toDoList.map((task) => {
-          return <h1>{task}</h1>;
+          return (
+            <div>
+              <h1>{task}</h1>
+              <button> X </button>
+            </div>
+          );
         })}
       </div>
     </div>
