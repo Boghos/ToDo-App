@@ -1,14 +1,11 @@
 import React from "react";
 
-const Task = (props) => {
+const Task = ({ taskName, id, completed, deleteTask, completedTask }) => {
   return (
-    <div
-      className="task"
-      style={{ backgroundColor: props.completed ? "green" : "white" }}
-    >
-      <h1>{props.taskName}</h1>
-      <button onClick={() => props.deleteTask(props.id)}> X </button>
-      <button onClick={() => props.completedTask(props.id)}> Complete </button>
+    <div className={`task ${completed ? "completed" : ""}`}>
+      <h1>{taskName}</h1>
+      <button onClick={() => deleteTask(id)}> X </button>
+      <button onClick={() => completedTask(id)}> Complete </button>
     </div>
   );
 };
